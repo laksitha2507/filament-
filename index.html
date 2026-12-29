@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d16">
+    <title>Filament Interferometer</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="lab">
+      <div class="lab-grid" aria-hidden="true"></div>
+      <div class="ambient-glow" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Filament Interferometer home">
+          <span class="wordmark-icon" aria-hidden="true">⌁</span>
+          <span>FIELD<span class="wordmark-light">WORKS</span></span>
+        </a>
+        <div class="lab-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          LAB ONLINE
+        </div>
+      </header>
+
+      <section class="intro" aria-labelledby="game-title">
+        <div class="eyebrow"><span></span> AN OPTICAL PUZZLE EXPERIMENT</div>
+        <h1 id="game-title">Filament<br><span>Interferometer</span></h1>
+        <p class="description">
+          Bend light. Tune the interference. Find the signal hidden in the noise.
+        </p>
+        <button class="play-button" id="play-button" type="button">
+          <span class="play-icon" aria-hidden="true">▶</span>
+          <span id="button-label">Begin experiment</span>
+          <span class="button-arrow" aria-hidden="true">↗</span>
+        </button>
+        <p class="experiment-message" id="experiment-message" aria-live="polite">
+          A quiet room. A beam of light. Your first experiment awaits.
+        </p>
+      </section>
+
+      <section class="instrument" aria-label="Interferometer preview">
+        <div class="instrument-heading">
+          <span>OPTICAL BENCH <span class="instrument-id">/ 01</span></span>
+          <span class="instrument-live"><span></span> READY</span>
+        </div>
+        <div class="optics" aria-hidden="true">
+          <div class="beam beam-horizontal"></div>
+          <div class="beam beam-vertical"></div>
+          <div class="beam beam-return"></div>
+          <div class="beam-core"></div>
+          <div class="optic laser">
+            <span class="laser-light"></span>
+            <span class="laser-label">SOURCE</span>
+          </div>
+          <div class="optic splitter"><span></span></div>
+          <div class="optic mirror mirror-top"><span></span></div>
+          <div class="optic mirror mirror-right"><span></span></div>
+          <div class="optic detector"><span class="detector-center"></span></div>
+          <div class="dimension dimension-x">ARM A <span>420 mm</span></div>
+          <div class="dimension dimension-y">ARM B <span>420 mm</span></div>
+        </div>
+        <div class="instrument-footer">
+          <span><span class="footer-led"></span> He-Ne 632.8 nm</span>
+          <span>FRINGE PATTERN <span class="footer-value">STABLE</span></span>
+        </div>
+      </section>
+
+      <footer class="bottom-bar">
+        <span>AN EXPERIMENT IN LIGHT &amp; PATIENCE</span>
+        <span>BUILD 01.00 <span class="footer-separator">·</span> 2D LAB</span>
+      </footer>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
