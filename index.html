@@ -11,6 +11,15 @@
     <main class="lab">
       <div class="lab-grid" aria-hidden="true"></div>
       <div class="ambient-glow" aria-hidden="true"></div>
+      <div class="lab-scene" aria-hidden="true">
+        <div class="chamber chamber-main"><span class="chamber-core"></span></div>
+        <div class="chamber chamber-side"><span class="chamber-core"></span></div>
+        <div class="tube tube-upper"></div>
+        <div class="tube tube-lower"></div>
+        <div class="lab-sconce sconce-left"></div>
+        <div class="lab-sconce sconce-right"></div>
+        <div class="room-rail"></div>
+      </div>
 
       <header class="topbar">
         <a class="wordmark" href="#" aria-label="Filament Interferometer home">
@@ -31,8 +40,12 @@
         </p>
         <button class="play-button" id="play-button" type="button">
           <span class="play-icon" aria-hidden="true">▶</span>
-          <span id="button-label">Begin experiment</span>
+          <span id="button-label">Choose a level</span>
           <span class="button-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="instructions-button" id="instructions-button" type="button">
+          <span class="info-icon" aria-hidden="true">i</span>
+          How to play
         </button>
         <p class="experiment-message" id="experiment-message" aria-live="polite">
           A quiet room. A beam of light. Your first experiment awaits.
@@ -42,7 +55,7 @@
       <section class="instrument" aria-label="Interferometer preview">
         <div class="instrument-heading">
           <span>OPTICAL BENCH <span class="instrument-id">/ 01</span></span>
-          <span class="instrument-live"><span></span> READY</span>
+          <span class="instrument-live"><span></span> <span id="instrument-status">STANDBY</span></span>
         </div>
         <div class="optics" aria-hidden="true">
           <div class="beam beam-horizontal"></div>
@@ -70,6 +83,55 @@
         <span>AN EXPERIMENT IN LIGHT &amp; PATIENCE</span>
         <span>BUILD 01.00 <span class="footer-separator">·</span> 2D LAB</span>
       </footer>
+
+      <dialog class="modal level-modal" id="levels-dialog" aria-labelledby="levels-title">
+        <div class="modal-topline">
+          <span>EXPERIMENT ARCHIVE <span class="instrument-id">/ SELECT</span></span>
+          <button class="icon-button" type="button" data-close-dialog aria-label="Close level selection">×</button>
+        </div>
+        <p class="modal-kicker">YOUR NEXT DISCOVERY</p>
+        <h2 id="levels-title">Choose a <span>level</span></h2>
+        <p class="modal-copy">Each experiment reveals a new property of light. Start with the fundamentals, then follow the fringe.</p>
+        <div class="level-list" role="group" aria-label="Available levels">
+          <button class="level-card is-selected" type="button" data-level="01" data-name="First light" aria-pressed="true">
+            <span class="level-number">01 <span>· AVAILABLE</span></span>
+            <span class="level-name">First light</span>
+            <span class="level-description">Align the source and find your first bright fringe.</span>
+            <span class="level-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="level-card" type="button" data-level="02" data-name="Split paths" aria-pressed="false">
+            <span class="level-number">02 <span>· AVAILABLE</span></span>
+            <span class="level-name">Split paths</span>
+            <span class="level-description">Balance both arms to bring the beams together.</span>
+            <span class="level-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="level-card" type="button" data-level="03" data-name="Fringe finder" aria-pressed="false">
+            <span class="level-number">03 <span>· AVAILABLE</span></span>
+            <span class="level-name">Fringe finder</span>
+            <span class="level-description">Tune the phase. Read the signal in the noise.</span>
+            <span class="level-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <div class="modal-actions">
+          <span class="selection-note" id="selection-note">SELECTED / 01 — FIRST LIGHT</span>
+          <button class="launch-button" id="launch-level" type="button">Enter experiment <span aria-hidden="true">→</span></button>
+        </div>
+      </dialog>
+
+      <dialog class="modal instructions-modal" id="instructions-dialog" aria-labelledby="instructions-title">
+        <div class="modal-topline">
+          <span>FIELD NOTES <span class="instrument-id">/ 00</span></span>
+          <button class="icon-button" type="button" data-close-dialog aria-label="Close instructions">×</button>
+        </div>
+        <p class="modal-kicker">A SHORT GUIDE TO THE BENCH</p>
+        <h2 id="instructions-title">How to <span>play</span></h2>
+        <ol class="instruction-list">
+          <li><span>01</span><p><strong>Choose an experiment.</strong> Begin with First light, then work your way through the archive.</p></li>
+          <li><span>02</span><p><strong>Watch the optical bench.</strong> The source splits into two paths and recombines at the detector.</p></li>
+          <li><span>03</span><p><strong>Find the signal.</strong> Adjust the paths until the interference pattern settles into focus.</p></li>
+        </ol>
+        <button class="launch-button instruction-dismiss" type="button" data-close-dialog>Understood <span aria-hidden="true">→</span></button>
+      </dialog>
     </main>
     <script src="script.js"></script>
   </body>
